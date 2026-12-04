@@ -35,6 +35,8 @@ Then read the global config, the memory index, and each discovered file.
 
 **Before calling a skill or command unused**, check transcripts (`~/.claude/projects/*/*.jsonl`): commands appear as `<command-name>/x</command-name>`, skills as `"name":"Skill","input":{"skill":"x"`. Report the counts as evidence.
 
+Zero calls isn't proof of disuse: a skill read through a "read X first" pointer never shows as a Skill call. A skill that never loads while its kind of work happens is under-triggered: fix the trigger (a "load X first" line in the command or instruction file the work starts from, or group the commands sharing its context into one model-invocable skill) before proposing to drop it.
+
 ## Phase 2: Audit the global file
 
 - **Redundancy**: same fact stated twice. Keep the more specific instance.
