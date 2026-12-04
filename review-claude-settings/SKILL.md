@@ -1,6 +1,6 @@
 ---
 name: review-claude-settings
-description: Audit Claude Code settings.json files — global (~/.claude/settings.json) and per-repo (.claude/settings.json, .claude/settings.local.json) — for security risks, CLAUDE.md policy conflicts, stale entries, and permission consolidation. Use whenever the user asks to review, audit, validate, clean up, trim, or modernize Claude Code settings or permissions, asks "anything to update in my config", or asks about settings for a new model or Claude Code version.
+description: Audit Claude Code settings.json files (global and per-repo) for security risks, CLAUDE.md policy conflicts, stale entries and permission consolidation. Use when asked to review, audit, clean up or modernize settings or permissions, or for a new model or Claude Code version.
 allowed-tools: Read, Glob, Bash(find:*), Bash(grep:*), Bash(jq:*), Bash(ls:*), Edit, Write
 ---
 
@@ -86,6 +86,7 @@ Read the global and repo CLAUDE.md files, then check every rule that restricts a
 - "Always ask before posting to GitHub" → nothing matching `gh pr comment`, `gh issue comment` or `gh pr review` may be allowed
 - "No secrets in code or commits" → no credential-exposing commands like `Bash(env)` with no path restriction
 - Deny rules must not block actions CLAUDE.md prescribes (e.g. `git push --force*` also blocks `--force-with-lease`)
+- When testing a permission change, tool output can't show whether a call prompted (an approved prompt looks like no prompt): ask the user which calls prompted before reporting the test as PASS/FAIL
 
 If CLAUDE.md explicitly allows something (e.g. "`git push` is allowed in sandbox"), treat it as intentional and do not flag it.
 

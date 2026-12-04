@@ -5,42 +5,27 @@ description: "Git workflow conventions: worktrees, commits, rebase, pre-commit h
 
 # Git workflow
 
+Use `git -C <abs path>` (or absolute paths) in Bash calls; never `cd <repo> &&`.
+
 ## Worktrees (all code changes)
 
-Not required for doc-only repos (listed in your user-level CLAUDE.md).
+Code changes happen in a worktree created before any edit. Not required for doc-only or local-only (no remote) repos.
 
-- Run `git worktree list` at session start, after a summary, and before creating one; reuse what exists. A
-  `.worktrees/<name>/.git` pointing nowhere is a dead leftover, safe to `rm -rf`.
-- Create BEFORE any edit, at `.worktrees/<name>` (name = branch with `/` → `-`; `.worktrees/` is globally ignored).
-  Run `git worktree add` from the repo root after an absolute `cd`, never with `-C`.
+- Run `git worktree list` at session start, after a summary, and before creating one; reuse what exists. A `.worktrees/<name>/.git` pointing nowhere is a dead leftover, safe to `rm -rf`.
+- Create at `.worktrees/<name>` (name = branch with `/` → `-`; `.worktrees/` is globally ignored): `git -C <repo> worktree add --no-track .worktrees/fix-foo -b fix/foo origin/main`.
+	- `--no-track` is required: otherwise the branch tracks `origin/main` and `push.default=upstream` pushes to main.
+	- Start from `origin/main` (`git -C <repo> fetch origin main` first). Use local `main` only when it holds unpushed commits you need.
+	- Existing remote branch: `git -C <repo> worktree add .worktrees/bootstrap-foo -b bootstrap/foo origin/bootstrap/foo`.
 - If edits already landed in the main checkout: `git stash`, create the worktree, `git stash pop` inside it.
-- Start point:
-  - New branch: local `main` (`git worktree add .worktrees/fix-foo -b fix/foo main`), since it may hold unpushed
-    commits. If `git log main..origin/main --oneline` shows it's stale, `git fetch origin main` and use
-    `origin/main`.
-  - Existing remote branch: same local name, e.g. `git worktree add .worktrees/bootstrap-foo -b bootstrap/foo
-    origin/bootstrap/foo`.
-- Always Read/Edit/Write through the worktree's absolute path — main-checkout paths edit main silently. Use
-  `git -C <abs path>` across Bash calls (CWD persists between calls).
-- After merge: `git worktree remove .worktrees/<name> && git branch -d <branch>`. For repos outside the primary CWD
-  this fails in the sandbox: give the user one `! <command>` per repo/branch instead of a cleanup script.
+- Always Read/Edit/Write through the worktree's absolute path; main-checkout paths edit main silently.
+- After merge: `git -C <repo> worktree remove .worktrees/<name> && git -C <repo> branch -d <branch>`. For repos outside the primary CWD this fails in the sandbox: give the user one `! <command>` per repo/branch instead of a cleanup script.
 
 ## Commits
 
-- Imperative, present tense (`add X`, `fix Y`), subject ≤72 chars; body explains WHY if non-obvious.
-- Branch names: kebab-case, scoped to the change (`fix-release-tag-parsing`).
+- Subject ≤72 chars, imperative; body explains WHY if non-obvious.
 - Amending prior work: `fixup!` / `squash!` commits (`autosquash = true`).
-- pre-commit must pass; run `pre-commit run` if hooks aren't installed.
-- Formatter hooks (shfmt, black, end-of-file-fixer) fix files in place when they fail the commit: `git add` the
-  reformatted files and retry.
-
-- **Committing one hunk of a file that also holds someone else's edits** (shared index, `git add -p` unavailable,
-  `git commit -- <path>` takes the whole file): stop if `git diff --cached --quiet -- <paths>` reports staged changes
-  in those paths (the final reset would drop them). Copy the index to a temp file (`GIT_INDEX_FILE`), `read-tree
-  HEAD`, `update-index --cacheinfo` with a blob of HEAD plus only your hunk, `write-tree`, `commit-tree -p <old>` (without `-p` it makes a root commit), then
-  `update-ref HEAD <new> <old>` and `git reset -q -- <paths>` on the real index. `commit-tree` runs no hooks: before
-  it, run `pre-commit run --files <paths>` on a copy of the file holding only your hunk, and rebuild the blob if a
-  formatter changes it, never staging the other edits. Pass `-c commit.gpgsign=false` where unsigned.
+- pre-commit must pass; run `pre-commit run` if hooks aren't installed. Formatter hooks (shfmt, black, end-of-file-fixer) fix files in place when they fail the commit: `git add` the reformatted files and retry.
+- Committing one hunk of a file that also holds someone else's edits: [references/commit-one-hunk.md](references/commit-one-hunk.md).
 
 ## Rebase
 
@@ -50,7 +35,6 @@ Not required for doc-only repos (listed in your user-level CLAUDE.md).
 
 ## Pushing
 
-- New branches: explicit refspec `git push -u origin <name>:<name>`. `push.default=upstream` otherwise targets the
-  start-point branch. Verify with `gh api repos/<o>/<r>/branches/<name>`, not the push output.
-- "Bypassed rule violations for refs/heads/<branch>" in push output means the push landed on a protected branch
-  without review: stop and verify immediately.
+- New branches: explicit refspec `git push -u origin HEAD:refs/heads/<name>`. `push.default=upstream` otherwise targets the start-point branch (main). Verify with `gh api repos/<o>/<r>/branches/<name>`, not the push output.
+- "Bypassed rule violations for refs/heads/<branch>" in push output means the push landed on a protected branch without review: stop and verify immediately.
+- Force push only after a rebase, with `--force-with-lease`.
