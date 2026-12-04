@@ -11,6 +11,8 @@ Scan all open backport, renovate, snyk, and CVE PRs in the repo. Produce a prior
 
 **Repo-scoped, not person-scoped.** This command looks at *all* dep PRs open in a given repo, regardless of who they're assigned to. It answers: "which of these PRs are redundant, conflicting, or ready?" — not "should I approve this PR?"
 
+If a dedicated dependency-triage skill covers the repo (e.g. a scheduled Renovate triage for a set of repos), use that skill instead.
+
 **What this does NOT do**: review code for correctness, run tests, or post approvals. Use the `review-pull-request` skill for a full review.
 
 **When to run**:

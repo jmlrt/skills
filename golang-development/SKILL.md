@@ -34,18 +34,15 @@ Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assu
 - `go` directive bumped above the CI toolchain with `GOTOOLCHAIN=local` — see [tooling.md](tooling.md#gotoolchain)
 - `:=` inside a `switch` case shadowing a returned parameter — see [patterns.md](patterns.md#switch-case-shadowing)
 - `|| true` / `|| return 0` in repo shell scripts
-- Hardcoded secrets; shared state without synchronization
+- Hardcoded secrets
 
 ### Suggestions
 
 - Lint rules that fail CI: `noinlineerr`, `wsl_v5`, `revive`, `godot`, `goconst` — see [tooling.md](tooling.md)
-- Missing error wrap context
 
 ### NITs
 
 - Abbreviated names (`bid`, `pkgs`, `p`) — see [patterns.md](patterns.md#naming)
 - Generic package names (`util`, `helper`, `common`, `validate`)
-- Multi-line error strings (`\n` in `fmt.Errorf`)
-- Test helper without `t.Helper()`; magic constants
 
 When a blocker is found, grep for the same pattern across the codebase and list every instance.

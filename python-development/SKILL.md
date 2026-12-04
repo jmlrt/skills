@@ -49,16 +49,8 @@ asked.
 
 ## Review Checklist
 
-### Blockers
-
-- Bare `except:` or `except Exception` without re-raising
-- Unused imports or dead code
-- Hardcoded secrets
-
-### Nits
-
-- Missing type hints or docstrings; `os.path`; mutable default arguments
-- Re-raise without `from e`; raising base `Exception` instead of a domain error
+- Blockers: hardcoded secrets; `except Exception` without re-raising
+- Nits: `os.path` instead of `pathlib`; raising base `Exception` instead of a domain error
 - Tests touching real filesystem or env without `tmp_path` / `monkeypatch`
 - Module-level mutable state not isolated by an `autouse` fixture — see [patterns.md](patterns.md#testing)
 

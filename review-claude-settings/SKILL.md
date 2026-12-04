@@ -1,6 +1,6 @@
 ---
 name: review-claude-settings
-description: Audit Claude Code settings.json files — global (~/.claude/settings.json) and per-repo (.claude/settings.json, .claude/settings.local.json) — for security risks, CLAUDE.md policy conflicts, stale entries, and permission consolidation. Use whenever the user asks to review, audit, validate, clean up, trim, or modernize Claude Code settings or permissions, asks "anything to update in my config", or asks about settings for a new model or Claude Code version.
+description: Audit Claude Code settings.json files (global and per-repo) for security risks, CLAUDE.md policy conflicts, stale entries and permission consolidation. Use when asked to review, audit, clean up or modernize settings or permissions, or for a new model or Claude Code version.
 allowed-tools: Read, Glob, Bash(find:*), Bash(grep:*), Bash(jq:*), Bash(ls:*), Edit, Write
 ---
 

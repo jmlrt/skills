@@ -41,6 +41,16 @@ When in doubt, leave it out. A shorter guidance file is more likely to be read a
 
 Prefer the narrowest scope that prevents repetition; do not duplicate across layers.
 
+What to move where (also used by review-claude-config; this is the single copy):
+
+- Detailed step-by-step workflow already in a skill or instruction file: replace with a 1-3 line summary plus a pointer.
+- Rule that applies to every repo: global file; repo-specific convention: that repo's file.
+- Personal or machine-specific detail in a team-shared file: `CLAUDE.local.md`.
+- Human-only notes, history, evolution notes, generic advice the model already knows: remove.
+- Several examples of one concept: keep one, genericized.
+
+Size reduction is a byproduct, not the goal.
+
 Resolve a skill's source with `readlink` before editing it. Never put employer-specific details in skills from a
 public repo; keep them in user-level guidance or a private skill instead.
 
