@@ -15,7 +15,7 @@ Default to **polish mode**; switch when the user asks.
 
 - **Polish** (default): inline comments per finding, NITs requested in-PR, plus a summary comment.
 - **Ship-it** ("urgent", "pragmatic", "skip NITs"): critical issues only, one review comment, NITs consolidated into an "optional follow-up" block, bias toward approval.
-- **Intent** (design/plan PRs, or "intent", "high-level"): check alignment with the linked docs (PSI, FAQ, issue) only, no code-level findings or deep subagent review. Ask which stance when a PR is mostly docs/plan and the user didn't say.
+- **Intent** (design/plan PRs, or "intent", "high-level"): check alignment with the linked docs (design doc, FAQ, issue) only, no code-level findings or deep subagent review. Ask which stance when a PR is mostly docs/plan and the user didn't say.
 - **KISS/YAGNI** ("KISS", "simplify", "keep me honest"): after the correctness pass, ask "is this the simplest correct solution?" Flag unnecessary abstractions, speculative features, over-documented internals, structures where a scalar suffices.
 
 ## Single PR review
@@ -105,7 +105,7 @@ Writing:
 - Post, approve, request changes, resolve threads, or dismiss reviews only after an explicit yes to a specific question. A draft approval is not post authorization: after the user approves a draft, ask "Ready to post this to [repo#N](url)?" before posting.
 - A review that concludes "approve" ends with a separate "Approve now?" question, not just the recommendation.
 - "Approve these" starts a drafting step: write a short review body per PR (what was checked, why confident; never a bare LGTM), show them all, wait for confirmation, then approve.
-- After approving a bot PR (Renovate, Dependabot), ask whether to merge it; bots don't auto-merge unless configured to.
+- After approving a bot PR (Renovate, Dependabot), ask whether to merge it; bots don't auto-merge unless configured to. Merging itself stays out of the CLI unless the user explicitly asks.
 - A review is `POST repos/<o>/<r>/pulls/<n>/reviews` (`event=COMMENT|APPROVE|REQUEST_CHANGES`), not an issue comment. Inline-comment form, pending reviews and editing posted reviews: see the **github** skill. Check for your own pending review first.
 - If an earlier CHANGES_REQUESTED review of yours is now moot, offer to dismiss it.
 - Verify by re-fetching the posted review.
@@ -153,5 +153,5 @@ At the end of a session, if the user corrected the approach, append the correcte
 
 - When the user links a posted review or comment, fetch it right away; they may have changed the draft.
 - If the PR author has left the project, don't ask them for follow-ups: sort each finding into "drop", "fold into the next change touching this code", or "tracking issue", and check proposed deadlines against the team's planning.
-- When the repo owner already requested changes (or shared a PoC), map each finding to what their work covers and post only the uncovered ones as a COMMENT; don't ask "agreed with release management?" on release-management-authored PRs (the user and author are release management).
+- When the repo owner already requested changes (or shared a PoC), map each finding to what their work covers and post only the uncovered ones as a COMMENT; don't ask "agreed with the team?" on PRs authored by the user's own team (the user and author are on the same team).
 - In a polish-mode review, put anything tied to one line (nits and stale comments included) inline only; the body keeps the blockers (one line each), points spanning several files, and what can't be commented inline (files outside the diff, PR description, test plan), so it doesn't repeat the inline threads.
