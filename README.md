@@ -22,6 +22,7 @@ Keep only the skills you use installed. Their descriptions are always loaded for
 | `git-repos-cleanup` | Remove stale worktrees and local branches whose work is already on GitHub, across many clones. | `git`, `gh` |
 | `github` | `gh` CLI reads, writes, reviews, workflows, and troubleshooting. | `gh` |
 | `golang-development` | Apply concise Go implementation and review defaults. | — |
+| `herdr-delegate` | Delegate a task to an agent in its own Herdr worktree workspace, then clean up. | `herdr` |
 | `pull-request` | Author a focused pull request and address review feedback. | `git`, `gh` |
 | `python-development` | Apply concise Python implementation and review defaults. | — |
 | `review-claude-config` | Audit and optimize Claude or `AGENTS.md` guidance and memory files. | — |
