@@ -37,6 +37,7 @@ Local checkout or rebase to run tests, and re-running CI, are fine. Never push t
 ### 1. Context
 
 - PR metadata, diff, checks (`gh pr checks`; failing logs via `gh run view --log-failed`), and **all** review threads including outdated ones. `gh pr view` drops inline comments; fetch them via the API.
+- Existing approvals: compare each approval's `commit_id` with the head SHA. When they differ, `git diff <approved>..<head> --stat` before calling it stale: a rebase or a change outside the approver's area keeps it meaningful.
 - Linked issue with its comments: anything it prescribes (scope, design, requested tests) isn't a finding, and uncovered requirements are.
 - Repo agent instructions (`AGENTS.md`, `CLAUDE.md`) for a `## PR Review` section; apply those checks. Check whether README or agent instructions should have been updated alongside the change.
 - Companion PRs in other repos: verify they're merged, and for release-dependent changes that a release was cut after the merge. An unmerged prerequisite is a Critical ordering issue.
@@ -98,6 +99,7 @@ Writing:
 
 - Default: output review text in chat for the user to post.
 - Post, approve, request changes, resolve threads, or dismiss reviews only after an explicit yes to a specific question ("Post this review to owner/repo#N?"). Never merge.
+- Right before posting, refetch reviews and comments: other reviewers may have approved or asked for changes since step 1, and a failed or empty fetch is UNKNOWN, not "no reviews". Fold their points into the review.
 - A review is `POST repos/<o>/<r>/pulls/<n>/reviews` (`event=COMMENT|APPROVE|REQUEST_CHANGES`), not an issue comment. Check for your own pending review first; one pending review per PR is allowed.
 - Inline comments via `POST .../pulls/N/reviews` need `path` + `position` (1-indexed diff position, cumulative across hunks; the `@@` header is position 1). `line` + `side` return 422 there. Build the JSON in a file and pass `gh api --input <file>`.
 - Pending review comments are only reachable under `pulls/<n>/reviews/<id>/comments` and editable only via GraphQL (`updatePullRequestReviewComment`).
