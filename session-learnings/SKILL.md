@@ -45,8 +45,8 @@ What to move where (also used by review-claude-config; this is the single copy):
 
 - Detailed step-by-step workflow already in a skill or instruction file: replace with a 1-3 line summary plus a pointer.
 - Rule that applies to every repo: global file; repo-specific convention: that repo's file.
-- Personal or machine-specific detail in a team-shared file: `CLAUDE.local.md`.
-- New per-directory instruction files default to `CLAUDE.local.md` (gitignored), unless the content is team-shared or the repo already commits `AGENTS.md` files.
+- Personal or machine-specific detail in a team-shared file: the local gitignored instruction file (e.g. `CLAUDE.local.md` in Claude Code).
+- New per-directory instruction files default to the active agent's local, gitignored instruction file, unless the content is team-shared or the repo already commits shared instruction files (`AGENTS.md`).
 - Human-only notes, history, evolution notes, generic advice the model already knows: remove. A `## Learnings` section of corrected rules is guidance, not history: keep it.
 - Several examples of one concept: keep one, genericized.
 

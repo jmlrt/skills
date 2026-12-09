@@ -12,13 +12,13 @@ Use `git -C <abs path>` (or absolute paths) in Bash calls; never `cd <repo> &&`.
 Code changes happen in a worktree created before any edit. Not required for doc-only or local-only (no remote) repos.
 
 - Run `git worktree list` at session start, after a summary, and before creating one; reuse what exists. A `.worktrees/<name>/.git` pointing nowhere is a dead leftover, safe to `rm -rf`.
-- Create at `.worktrees/<name>` (name = branch with `/` → `-`; `.worktrees/` is globally ignored): `git -C <repo> worktree add --no-track .worktrees/fix-foo -b fix/foo origin/main`.
+- Create at `.worktrees/<name>` (name = branch with `/` → `-`; add `.worktrees/` to the repo's `.git/info/exclude` so it is never staged): `git -C <repo> worktree add --no-track .worktrees/fix-foo -b fix/foo origin/main`.
 	- `--no-track` is required: otherwise the branch tracks `origin/main` and `push.default=upstream` pushes to main.
 	- Start from `origin/main` (`git -C <repo> fetch origin main` first). Use local `main` only when it holds unpushed commits you need.
 	- Existing remote branch: `git -C <repo> worktree add .worktrees/bootstrap-foo -b bootstrap/foo origin/bootstrap/foo`.
 - If edits already landed in the main checkout: `git stash`, create the worktree, `git stash pop` inside it.
 - Always Read/Edit/Write through the worktree's absolute path; main-checkout paths edit main silently.
-- After merge: `git -C <repo> worktree remove .worktrees/<name> && git -C <repo> branch -d <branch>`. For repos outside the primary CWD this fails in the sandbox: give the user one `! <command>` per repo/branch instead of a cleanup script.
+- After merge: `git -C <repo> worktree remove .worktrees/<name> && git -C <repo> branch -d <branch>`. If the cleanup command fails in your environment (permissions, sandbox, repo outside the primary CWD), hand the user the exact command to run instead of a cleanup script.
 
 ## Commits
 

@@ -21,7 +21,7 @@ Requires running inside a Herdr pane (`HERDR_ENV=1`). For anything beyond this r
 3. Start the agent in that pane with a unique name (lowercase, `[a-z][a-z0-9_-]{0,31}`):
 
    ```bash
-   herdr agent start <name> --kind claude --pane <pane-id>
+   herdr agent start <name> --kind <agent-kind> --pane <pane-id>   # whatever your Herdr setup provides, e.g. claude, codex
    ```
 
 ## Write the brief
