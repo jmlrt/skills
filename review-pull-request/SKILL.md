@@ -40,6 +40,7 @@ Local checkout or rebase to run tests, and re-running CI, are fine. Never push t
 
 - PR number: from the argument, or from a branch named `pr-<number>`.
 - PR metadata, diff, checks (`gh pr checks`; failing logs via `gh run view --log-failed`), and **all** review threads including outdated ones. `gh pr view` drops inline comments; fetch them via the API.
+- Existing approvals: compare each approval's `commit_id` with the head SHA. When they differ, `git diff <approved>..<head> --stat` before calling it stale: a rebase or a change outside the approver's area keeps it meaningful.
 - Linked issue with its comments: anything it prescribes (scope, design, requested tests) isn't a finding, and uncovered requirements are.
 - Repo agent instructions (`AGENTS.md`, `CLAUDE.md`) for a `## PR Review` section; apply those checks. Check whether README or agent instructions should have been updated alongside the change.
 - Companion PRs in other repos: verify they're merged, and for release-dependent changes that a release was cut after the merge. An unmerged prerequisite is a Critical ordering issue.
@@ -103,6 +104,7 @@ Writing:
 
 - Default: output review text in chat for the user to post.
 - Post, approve, request changes, resolve threads, or dismiss reviews only after an explicit yes to a specific question. A draft approval is not post authorization: after the user approves a draft, ask "Ready to post this to [repo#N](url)?" before posting.
+- Right before posting, refetch reviews and comments: other reviewers may have approved or asked for changes since step 1, and a failed or empty fetch is UNKNOWN, not "no reviews". Fold their points into the review.
 - A review that concludes "approve" ends with a separate "Approve now?" question, not just the recommendation.
 - "Approve these" starts a drafting step: write a short review body per PR (what was checked, why confident; never a bare LGTM), show them all, wait for confirmation, then approve.
 - After approving a bot PR (Renovate, Dependabot), ask whether to merge it; bots don't auto-merge unless configured to. Merging itself stays out of the CLI unless the user explicitly asks.

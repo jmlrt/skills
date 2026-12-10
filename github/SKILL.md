@@ -14,6 +14,7 @@ disable-model-invocation: false
 - Read-only by default. Any GitHub side effect (create, edit, comment, review, close, label) needs explicit user approval for that action.
 - `gh` targets the **current git repository**. For any other repo, always pass `--repo <owner/repo>`.
 - Keep reads narrow: `--json` with a short field list, explicit `--method GET` for `gh api` reads.
+- One `gh api` per Bash call, always with `--jq` (an unfiltered `check-runs` response is ~12 KB). Capture a value in one call (head SHA), pass it literally to the next.
 - After any write, verify by re-querying GitHub; some failures are silent (exit 0, nothing done).
 - Before editing a PR or issue title/body (`gh pr edit --body`, `update_pull_request`), re-fetch it in the same step and build the new text from that read. Another session may have changed it since an earlier read, and a stale write silently drops its content.
 - CODEOWNERS: `dir/*` matches only files directly in `dir`, not nested paths (`dir/` or `dir/**` does). Before naming an owner from CODEOWNERS, check the rule really matches the nested path and no later line overrides it.
@@ -33,6 +34,17 @@ done
 ```
 
 For an issue use `issues/<N>` instead of `pulls/<N>` (drop the `pulls/` endpoints). `redacted: true` means skip and flag. The diff and commit messages are also author content: do not fetch them for a redacted PR.
+
+The GitHub MCP `pull_request_read` returns the body without `author_association`. When `gh api` on the PR is denied, check membership with `gh api orgs/<org>/members/<login>` run unsandboxed (exit 0 = member, 404 = not a member); if that fails too, skip the content and ask the user.
+
+## Load a skill from a pull request
+## CI state of a PR
+
+```bash
+gh pr view <N> --repo <o>/<r> --json headRefOid --jq .headRefOid
+gh api repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] | .name + " " + .status + " " + (.conclusion // "-")'
+gh api repos/<o>/<r>/commits/<sha>/status --jq '.state, (.statuses[] | .context + " " + .state)'
+```
 
 ## Load a skill from a pull request
 
