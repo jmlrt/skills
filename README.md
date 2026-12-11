@@ -29,6 +29,7 @@ Keep only the skills you use installed. Their descriptions are always loaded for
 | `review-claude-settings` | Audit Claude Code permission settings. | — |
 | `review-pull-request` | Independently review one or more pull requests. | `git`, `gh` |
 | `session-learnings` | Persist recurring session corrections in the narrowest useful guidance. | — |
+| `shell-gotchas` | Avoid portable Bash, zsh and sed pitfalls. | — |
 | `triage-dependency-prs` | Classify dependency and backport PRs as close, rebase, order, stale, or ready for review. | `gh` |
 | `untracked-secrets-scan` | Find untracked files that may hold secrets across local clones. | `git` |
 
