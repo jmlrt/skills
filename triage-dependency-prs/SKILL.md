@@ -11,6 +11,8 @@ Scan all open backport, renovate, snyk, and CVE PRs in the repo. Produce a prior
 
 **Repo-scoped, not person-scoped.** This command looks at *all* dep PRs open in a given repo, regardless of who they're assigned to. It answers: "which of these PRs are redundant, conflicting, or ready?" — not "should I approve this PR?"
 
+If a dedicated dependency-triage skill covers the repo (e.g. a scheduled Renovate triage for a set of repos), use that skill instead.
+
 **What this does NOT do**: review code for correctness, run tests, or post approvals. Use the `review-pull-request` skill for a full review.
 
 **When to run**:
@@ -81,53 +83,18 @@ PR has been open > 90 days with no updates in the last 30 days and is still merg
 
 ## Step 4 — Assess merge confidence for surviving PRs
 
-For every PR that is not flagged CLOSE, assess a review-confidence level. This rating answers: "how much additional investigation should happen before normal review?" It never authorizes approval or merge.
+For every PR not flagged CLOSE, rate how much extra investigation is needed before normal review:
 
-**Confidence levels:**
+- **very high**: strong evidence of low regression risk, brief review.
+- **high**: low risk, quick scan of the diff or changelog.
+- **medium**: non-trivial risk, manual test or targeted review first.
+- **low**: breaking changes, untested affected paths or unclear impact, deep review or hold.
 
-| Level | Meaning | Typical action |
-|-------|---------|----------------|
-| **very high** | Strong evidence of low regression risk. | Normal review can be brief. |
-| **high** | Low risk, but a quick scan of the diff or changelog is worthwhile. | Review normally. |
-| **medium** | Non-trivial risk: manual test or targeted code review recommended before merging. | Investigate before merging |
-| **low** | Significant risk: breaking changes, no test coverage on affected paths, or unclear impact. | Deep review or hold. |
+Start from "high", adjust with three factors, and cap the result:
 
-**Scoring factors — assess all three, then synthesise:**
-
-### Factor A — Bump impact (changelog / release notes)
-Fetch the changelog or GitHub releases page for the dependency when possible. Look for:
-- `fix` / `patch` release with no API changes → +confidence
-- `chore` / `deps` release (transitive dep update only) → +confidence
-- New minor features, no removals → neutral
-- Deprecation notices or behaviour changes → −confidence
-- Breaking changes, API removals, major version bump → −−confidence
-
-### Factor B — Test coverage on affected paths
-Grep the repo for how the dependency is imported and which packages use it:
-```bash
-grep -r '"<dep-import-path>"' --include="*.go" -l   # or equivalent for the language
-```
-Then check whether those packages have test files (`*_test.go` / `*_test.py` / etc.) and whether CI runs those tests automatically. High test coverage on the affected packages → +confidence.
-
-### Factor C — Criticality of usage in the codebase
-Classify how the dependency is used:
-
-| Usage pattern | Impact | Confidence modifier |
-|---------------|--------|---------------------|
-| Only in `_test.go` files or test helpers | Lowest | +++ |
-| Dev tooling only (linter, formatter, code generator, Makefile target) | Very low | ++ |
-| Indirect / transitive dependency not directly imported | Low | ++ |
-| Utility library used in non-critical paths (logging, metrics, feature flags) | Medium | + |
-| Core business logic, main execution path, or API surface | High | − |
-| Security-critical path (auth, crypto, network, secrets) | Highest | −− |
-
-**Synthesise:** start from "high", apply modifiers from all three factors, cap the result.
-
-Examples:
-- Patch release of a test-only dep with full test coverage → **very high**
-- Minor release of a widely-used logging library, no breaking changes, good test coverage → **high**
-- Major version bump of a core library touching the main execution path → **low**
-- Minor release of a feature-flag library used in business logic, changelog shows no behaviour changes → **medium** (because manual test is prudent for flag evaluation paths)
+- **Bump impact**: read the changelog or release notes. Patch and chore releases raise confidence; deprecations or behaviour changes lower it; breaking changes or a major bump lower it a lot.
+- **Test coverage**: grep for the dependency's imports and check the affected packages have tests that CI runs.
+- **Criticality of usage**: test-only, dev tooling or transitive raises it; core logic or API surface lowers it; security-critical paths (auth, crypto, network, secrets) lower it most.
 
 ---
 
@@ -144,7 +111,7 @@ Present results as a single triage table, sorted by action priority (CLOSE first
 | **STALE** | [#N](url) | branch | title | medium | Open 120d, last update 45d ago |
 | **READY** | [#N](url) | branch | title | very high | Clean, no conflicts |
 
-After the table, include a short **confidence legend recap** reminding the reader what each level requires (one line each), then list any **close actions to execute** (gh commands). Ask the user to confirm before running them.
+After the table, list any **close actions to execute** (gh commands) and ask the user to confirm before running them.
 
 ---
 
