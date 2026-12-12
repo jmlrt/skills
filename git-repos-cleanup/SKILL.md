@@ -7,7 +7,7 @@ description: "Clean up stale git worktrees and local branches across many local 
 
 Removes worktrees and local branches whose work is already on GitHub. Keep only what holds work that exists solely on
 this laptop: uncommitted changes, or commits on no remote and in no PR. Never keep a branch or worktree just because it
-is recent, unmerged or might be useful: the user recreates it if needed. Anything that could lose work is reported and
+is recent, unmerged or might be useful. Anything that could lose work is reported and
 needs explicit approval.
 
 **On GitHub** means either `git branch -r --contains <sha>` is non-empty, or the commit exists on the forge:
