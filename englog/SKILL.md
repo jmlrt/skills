@@ -26,7 +26,6 @@ englog stop                             # or: englog stop --at 17:45
 ```
 
 - Options go before the title: everything after `--at HH:MM` is the title.
-- Characters the shell treats specially (`( ) ; & | < > * ? ' "`) still need quoting.
 - `--at` can't be in the future or earlier than the last line. For any other fix, edit the file directly and keep the
   lines in time order.
 - Verify a write with `englog list`.

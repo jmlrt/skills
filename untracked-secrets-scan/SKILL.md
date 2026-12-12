@@ -75,8 +75,4 @@ Report remaining paths grouped (env files, keys, Terraform, other) and say which
 ## Blind spots to mention
 
 - Pruned dirs (`node_modules`, `vendor`, `target`, `dist`, `.venv`) and files over 1 MB.
-- Backport CLI clones (`~/.backport/`) can embed a PAT in the remote URL. Don't print git config; the user can run
-  `grep -l 'https://[^/@ ]*@' ~/.backport/repositories/*/*/.git/config` (file names only).
 - Locations outside the root (`~/.aws`, `~/.okta`, `~/.netrc`, `~/.config`).
-- Secrets inside files with ordinary names: names only are matched. Use `gitleaks` or `trufflehog` (including git
-  history).

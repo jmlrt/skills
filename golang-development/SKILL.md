@@ -8,7 +8,7 @@ user-invocable: false
 
 # Go Development
 
-Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assumed.
+Personal tooling defaults and non-obvious patterns.
 
 ## Supporting Files
 
@@ -20,7 +20,7 @@ Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assu
 - **Greenfield**: `cmd/` entry points, `internal/` private packages; golangci-lint v2 with `default: all`; `make`
   targets `test`, `lint`, `fmt`, `build`.
 - **Brownfield**: read `Makefile`, `.golangci.yml`, `go.mod`, and `CLAUDE.md` / `AGENTS.md` first. Match existing
-  patterns, don't add or remove linters, don't change tooling unless asked. No Makefile → `go test ./...` and
+  patterns and tooling unless asked. No Makefile → `go test ./...` and
   `golangci-lint run`.
 - After editing: `make lint` and `make test`.
 - Wrap errors with context (`fmt.Errorf("doing X: %w", err)`); never swallow them.
@@ -34,18 +34,15 @@ Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assu
 - `go` directive bumped above the CI toolchain with `GOTOOLCHAIN=local` — see [tooling.md](tooling.md#gotoolchain)
 - `:=` inside a `switch` case shadowing a returned parameter — see [patterns.md](patterns.md#switch-case-shadowing)
 - `|| true` / `|| return 0` in repo shell scripts
-- Hardcoded secrets; shared state without synchronization
+- Hardcoded secrets
 
 ### Suggestions
 
 - Lint rules that fail CI: `noinlineerr`, `wsl_v5`, `revive`, `godot`, `goconst` — see [tooling.md](tooling.md)
-- Missing error wrap context
 
 ### NITs
 
 - Abbreviated names (`bid`, `pkgs`, `p`) — see [patterns.md](patterns.md#naming)
 - Generic package names (`util`, `helper`, `common`, `validate`)
-- Multi-line error strings (`\n` in `fmt.Errorf`)
-- Test helper without `t.Helper()`; magic constants
 
 When a blocker is found, grep for the same pattern across the codebase and list every instance.

@@ -8,7 +8,7 @@ user-invocable: false
 
 # Python Development
 
-Personal tooling defaults and non-obvious patterns. Generic Python knowledge is assumed.
+Personal tooling defaults and non-obvious patterns.
 
 ## Supporting Files
 
@@ -20,8 +20,7 @@ Personal tooling defaults and non-obvious patterns. Generic Python knowledge is 
 ## Toolchain
 
 `uv` (`uv sync`, `uv run`), `ruff` (check + format), `ty` (or `mypy` if the repo uses it), `pytest`, `pre-commit`;
-`make` targets `install`, `test`, `lint`, `fmt`/`format`, `typecheck`, `check`. Older repos may use other tools
-(e.g. `poetry`): read the `Makefile` first.
+`make` targets `install`, `test`, `lint`, `fmt`/`format`, `typecheck`, `check`.
 
 ## Greenfield Defaults
 
@@ -49,16 +48,8 @@ asked.
 
 ## Review Checklist
 
-### Blockers
-
-- Bare `except:` or `except Exception` without re-raising
-- Unused imports or dead code
-- Hardcoded secrets
-
-### Nits
-
-- Missing type hints or docstrings; `os.path`; mutable default arguments
-- Re-raise without `from e`; raising base `Exception` instead of a domain error
+- Blockers: hardcoded secrets; `except Exception` without re-raising
+- Nits: `os.path` instead of `pathlib`; raising base `Exception` instead of a domain error
 - Tests touching real filesystem or env without `tmp_path` / `monkeypatch`
 - Module-level mutable state not isolated by an `autouse` fixture — see [patterns.md](patterns.md#testing)
 

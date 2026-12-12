@@ -1,6 +1,6 @@
 ---
 name: review-claude-settings
-description: Audit Claude Code settings.json files — global (~/.claude/settings.json) and per-repo (.claude/settings.json, .claude/settings.local.json) — for security risks, CLAUDE.md policy conflicts, stale entries, and permission consolidation. Use whenever the user asks to review, audit, validate, clean up, trim, or modernize Claude Code settings or permissions, asks "anything to update in my config", or asks about settings for a new model or Claude Code version.
+description: Audit Claude Code settings.json files (global and per-repo) for security risks, CLAUDE.md policy conflicts, stale entries and permission consolidation. Use when asked to review, audit, clean up or modernize settings or permissions, or for a new model or Claude Code version.
 allowed-tools: Read, Glob, Bash(find:*), Bash(grep:*), Bash(jq:*), Bash(ls:*), Edit, Write
 ---
 
@@ -86,6 +86,7 @@ Read the global and repo CLAUDE.md files, then check every rule that restricts a
 - "Always ask before posting to GitHub" → nothing matching `gh pr comment`, `gh issue comment` or `gh pr review` may be allowed
 - "No secrets in code or commits" → no credential-exposing commands like `Bash(env)` with no path restriction
 - Deny rules must not block actions CLAUDE.md prescribes (e.g. `git push --force*` also blocks `--force-with-lease`)
+- When testing a permission change, tool output can't show whether a call prompted (an approved prompt looks like no prompt): ask the user which calls prompted before reporting the test as PASS/FAIL
 
 If CLAUDE.md explicitly allows something (e.g. "`git push` is allowed in sandbox"), treat it as intentional and do not flag it.
 
@@ -100,8 +101,6 @@ If CLAUDE.md explicitly allows something (e.g. "`git push` is allowed in sandbox
 - **`settings.local.json` one-offs**: it accumulates per-command approvals. Keep only general rules (preferences,
   accepted-risk destructive commands like `rm:*`, external writes like `gh api:*`); flag specific commands and
   one-off paths for removal.
-
-Only flag keys you can confirm are wrong or duplicated; never invent setting names.
 
 ### excludedCommands review
 
@@ -165,7 +164,6 @@ Omit empty categories.
 
 After presenting the report, ask: **"Apply all? Or specify which numbers to apply."**
 
-- For global changes, edit the target of `~/.claude/settings.json` when it is a symlink.
 - Use targeted `Edit` calls per finding; do not rewrite entire files.
 - Re-read each edited section after applying to confirm the change landed.
 - Auto mode may deny edits to permissions/sandbox sections as self-modification. Don't retry or work around it; finish the other edits, then give the user the exact replacement JSON for each blocked change.
