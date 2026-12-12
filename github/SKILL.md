@@ -37,7 +37,6 @@ For an issue use `issues/<N>` instead of `pulls/<N>` (drop the `pulls/` endpoint
 
 The GitHub MCP `pull_request_read` returns the body without `author_association`. When `gh api` on the PR is denied, check membership with `gh api orgs/<org>/members/<login>` run unsandboxed (exit 0 = member, 404 = not a member); if that fails too, skip the content and ask the user.
 
-## Load a skill from a pull request
 ## CI state of a PR
 
 ```bash

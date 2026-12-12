@@ -63,11 +63,11 @@ Zero calls isn't proof of disuse: a skill read through a "read X first" pointer 
 Present findings as bullets before any changes, numbered within each group, no tables:
 
 - Global CLAUDE.md
-	- 1. Redundancy, Git section: GPG signing stated twice. Fix: remove the second.
+  - 1. Redundancy, Git section: GPG signing stated twice. Fix: remove the second.
 - Per-repo files
-	- 1. `repo/CLAUDE.md`, should be global: commit format rule. Fix: move to global.
+  - 1. `repo/CLAUDE.md`, should be global: commit format rule. Fix: move to global.
 - Memory, skills, commands
-	- 1. `memory/feedback_x.md`: preference not reflected globally. Fix: add the rule.
+  - 1. `memory/feedback_x.md`: preference not reflected globally. Fix: add the rule.
 
 A group with no findings says "No findings."
 
