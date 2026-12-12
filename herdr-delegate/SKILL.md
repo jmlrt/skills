@@ -10,11 +10,11 @@ Requires running inside a Herdr pane (`HERDR_ENV=1`, set by both the TUI and the
 
 ## Start the session
 
-1. Fetch the base branch first, so the worktree starts from the current remote state.
+1. Determine the base: the branch the user asked for (e.g. a backport target), or the remote default (`git -C <repo-root> symbolic-ref --short refs/remotes/origin/HEAD`, e.g. `origin/main`). Fetch it first, so the worktree starts from the current remote state.
 2. Create the worktree workspace without stealing focus:
 
    ```bash
-   $H worktree create --cwd <repo-root> --branch <topic-branch> --base origin/main --label <short-name> --no-focus
+   $H worktree create --cwd <repo-root> --branch <topic-branch> --base <base-ref> --label <short-name> --no-focus
    ```
 
    Read `.result.root_pane.pane_id` and `.result.workspace.workspace_id` from the JSON.
@@ -32,7 +32,7 @@ The child agent inherits none of this session's context or user rules. The brief
 - **The fix shape** and a prior change to copy, when one exists.
 - **Verification**: the exact test or check commands to run.
 - **The user's delegation rules**: every rule from their global or repo guidance that applies to subagents (skills to load, commit attribution trailer, signing, review passes before opening a PR, labels or backports).
-- **Boundaries**: stage only the files it changed, no force-push, no hook bypass, no merge, ask before editing the PR after creating it.
+- **Boundaries**: stage only the files it changed, no force-push, no hook bypass, no merge. Delegating a task is not authorization to publish: the child must get explicit user confirmation before pushing anything or opening a PR, and again before editing the PR after creating it.
 - **The report**: what to reply with when done (PR URL, diff summary, test results).
 
 Send it and wait for a settled state:

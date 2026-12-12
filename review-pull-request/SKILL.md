@@ -154,3 +154,7 @@ At the end of a session, if the user corrected the approach, append the correcte
 ## Learnings
 
 Append corrected rules here, one sentence each with a short rationale.
+
+- When the repo owner already requested changes or shared a PoC, post only the findings their work doesn't cover, as a COMMENT — their requested changes are the review.
+- Don't ask whether the team agreed on PRs the user's own team authored; the user speaks for their team.
+- In a polish-mode review, line-level findings (nits, stale comments) go inline only; the review body keeps the blockers, points spanning several files, and anything that can't be commented inline.
