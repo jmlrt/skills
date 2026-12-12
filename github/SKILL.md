@@ -14,7 +14,7 @@ disable-model-invocation: false
 - Read-only by default. Any GitHub side effect (create, edit, comment, review, close, label) needs explicit user approval for that action.
 - `gh` targets the **current git repository**. For any other repo, always pass `--repo <owner/repo>`.
 - Keep reads narrow: `--json` with a short field list, explicit `--method GET` for `gh api` reads.
-- One `gh api` per Bash call, always with `--jq` (an unfiltered `check-runs` response is ~12 KB). Capture a value in one call (head SHA), pass it literally to the next.
+- One `gh api` per Bash call, always with `--jq`. Capture a value in one call (head SHA), pass it literally to the next.
 - After any write, verify by re-querying GitHub; some failures are silent (exit 0, nothing done).
 - Before editing a PR or issue title/body (`gh pr edit --body`, `update_pull_request`), re-fetch it in the same step and build the new text from that read. Another session may have changed it since an earlier read, and a stale write silently drops its content.
 - CODEOWNERS: `dir/*` matches only files directly in `dir`, not nested paths (`dir/` or `dir/**` does). Before naming an owner from CODEOWNERS, check the rule really matches the nested path and no later line overrides it.
@@ -158,4 +158,3 @@ The same pattern works for `createPullRequest`, `resolveReviewThread`, and other
 - Sub-issues endpoint is `issues/<N>/sub_issues` (underscore).
 - `gh project item-list` truncates silently; pass `--limit 1000`.
 - Reopening a PR after its branch was force-pushed fails; open a new PR referencing the old one.
-- Parallel calls: include the PR/issue number in each output line; completion order is random.

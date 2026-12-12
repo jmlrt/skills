@@ -8,7 +8,7 @@ user-invocable: false
 
 # Python Development
 
-Personal tooling defaults and non-obvious patterns. Generic Python knowledge is assumed.
+Personal tooling defaults and non-obvious patterns.
 
 ## Supporting Files
 
@@ -20,8 +20,7 @@ Personal tooling defaults and non-obvious patterns. Generic Python knowledge is 
 ## Toolchain
 
 `uv` (`uv sync`, `uv run`), `ruff` (check + format), `ty` (or `mypy` if the repo uses it), `pytest`, `pre-commit`;
-`make` targets `install`, `test`, `lint`, `fmt`/`format`, `typecheck`, `check`. Older repos may use other tools
-(e.g. `poetry`): read the `Makefile` first.
+`make` targets `install`, `test`, `lint`, `fmt`/`format`, `typecheck`, `check`.
 
 ## Greenfield Defaults
 

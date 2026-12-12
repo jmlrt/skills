@@ -8,7 +8,7 @@ user-invocable: false
 
 # Go Development
 
-Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assumed.
+Personal tooling defaults and non-obvious patterns.
 
 ## Supporting Files
 
@@ -20,7 +20,7 @@ Personal tooling defaults and non-obvious patterns. Generic Go knowledge is assu
 - **Greenfield**: `cmd/` entry points, `internal/` private packages; golangci-lint v2 with `default: all`; `make`
   targets `test`, `lint`, `fmt`, `build`.
 - **Brownfield**: read `Makefile`, `.golangci.yml`, `go.mod`, and `CLAUDE.md` / `AGENTS.md` first. Match existing
-  patterns, don't add or remove linters, don't change tooling unless asked. No Makefile → `go test ./...` and
+  patterns and tooling unless asked. No Makefile → `go test ./...` and
   `golangci-lint run`.
 - After editing: `make lint` and `make test`.
 - Wrap errors with context (`fmt.Errorf("doing X: %w", err)`); never swallow them.

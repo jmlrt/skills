@@ -102,8 +102,6 @@ If CLAUDE.md explicitly allows something (e.g. "`git push` is allowed in sandbox
   accepted-risk destructive commands like `rm:*`, external writes like `gh api:*`); flag specific commands and
   one-off paths for removal.
 
-Only flag keys you can confirm are wrong or duplicated; never invent setting names.
-
 ### excludedCommands review
 
 `excludedCommands` bypasses the sandbox entirely (no network or filesystem restrictions). Any command listed here can reach any network host and read/write any file. Review each entry:
@@ -166,7 +164,6 @@ Omit empty categories.
 
 After presenting the report, ask: **"Apply all? Or specify which numbers to apply."**
 
-- For global changes, edit the target of `~/.claude/settings.json` when it is a symlink.
 - Use targeted `Edit` calls per finding; do not rewrite entire files.
 - Re-read each edited section after applying to confirm the change landed.
 - Auto mode may deny edits to permissions/sandbox sections as self-modification. Don't retry or work around it; finish the other edits, then give the user the exact replacement JSON for each blocked change.
