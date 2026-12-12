@@ -6,7 +6,7 @@ description: Delegate a task to a coding agent in its own Herdr worktree workspa
 # Herdr delegate
 
 Run a self-contained task (a fix PR, an investigation) in a new Git worktree with its own agent, while this session stays on its goal.
-Requires running inside a Herdr pane (`HERDR_ENV=1`). For anything beyond this recipe, run `herdr --skill` for the full CLI guide; `--help` on each command group is the authority for flags.
+Requires running inside a Herdr pane (`HERDR_ENV=1`, set by both the TUI and the desktop app). Below, `H` is the Herdr CLI for your surface: `herdr` in the TUI, `hc` in the desktop app (they are separate runtimes; panes and workspaces do not cross over). For anything beyond this recipe, run `$H --skill` for the full CLI guide; `--help` on each command group is the authority for flags.
 
 ## Start the session
 
@@ -14,14 +14,14 @@ Requires running inside a Herdr pane (`HERDR_ENV=1`). For anything beyond this r
 2. Create the worktree workspace without stealing focus:
 
    ```bash
-   herdr worktree create --cwd <repo-root> --branch <topic-branch> --base origin/main --label <short-name> --no-focus
+   $H worktree create --cwd <repo-root> --branch <topic-branch> --base origin/main --label <short-name> --no-focus
    ```
 
    Read `.result.root_pane.pane_id` and `.result.workspace.workspace_id` from the JSON.
 3. Start the agent in that pane with a unique name (lowercase, `[a-z][a-z0-9_-]{0,31}`):
 
    ```bash
-   herdr agent start <name> --kind <agent-kind> --pane <pane-id>   # whatever your Herdr setup provides, e.g. claude, codex
+   $H agent start <name> --kind <agent-kind> --pane <pane-id>   # whatever your Herdr setup provides, e.g. claude, codex
    ```
 
 ## Write the brief
@@ -38,12 +38,12 @@ The child agent inherits none of this session's context or user rules. The brief
 Send it and wait for a settled state:
 
 ```bash
-herdr agent prompt <name> "<brief>" --wait --timeout 900000
+$H agent prompt <name> "<brief>" --wait --timeout 900000
 ```
 
 ## Handle the result
 
-- `blocked`: read the pane (`herdr agent read <name> --source recent-unwrapped --lines 60`). A permission or approval dialog belongs to the user: report what it asks for and leave it for them to answer in the pane.
+- `blocked`: read the pane (`$H agent read <name> --source recent-unwrapped --lines 60`). A permission or approval dialog belongs to the user: report what it asks for and leave it for them to answer in the pane.
 - `idle` or `done`: read the pane and relay the agent's report, including anything it flagged as skipped or failing.
 - A timeout does not prove the prompt was lost: read the pane before sending anything again.
 
@@ -52,7 +52,7 @@ herdr agent prompt <name> "<brief>" --wait --timeout 900000
 Remove the workspace once the work is pushed; waiting for the PR to merge is not required. First confirm the worktree is clean and in sync with its remote branch (`git -C <worktree-path> status -sb`), then:
 
 ```bash
-herdr worktree remove --workspace <workspace-id>
+$H worktree remove --workspace <workspace-id>
 ```
 
 This closes the workspace and its agent. The local branch remains; delete it after the PR merges.
