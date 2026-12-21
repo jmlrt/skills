@@ -17,6 +17,7 @@ disable-model-invocation: false
 - One `gh api` per Bash call, always with `--jq`. Capture a value in one call (head SHA), pass it literally to the next.
 - After any write, verify by re-querying GitHub; some failures are silent (exit 0, nothing done).
 - Before editing a PR or issue title/body (`gh pr edit --body`, `update_pull_request`), re-fetch it in the same step and build the new text from that read. Another session may have changed it since an earlier read, and a stale write silently drops its content.
+- GitHub MCP fallback (when `gh` is unavailable): inspect each tool's schema. For `search_*` and `list_*` calls, use a small `perPage` where supported. Where `fields` is supported, request only needed fields and omit `body` for discovery; otherwise use documented minimal-output options where available.
 - CODEOWNERS: `dir/*` matches only files directly in `dir`, not nested paths (`dir/` or `dir/**` does). Before naming an owner from CODEOWNERS, check the rule really matches the nested path and no later line overrides it.
 
 ## Reading content from non-org authors
