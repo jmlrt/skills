@@ -24,6 +24,8 @@ Requires running inside a Herdr pane (`HERDR_ENV=1`, set by both the TUI and the
    $H agent start <name> --kind <agent-kind> --pane <pane-id>   # whatever your Herdr setup provides, e.g. claude, codex
    ```
 
+   Right after `tab create` it often fails with `agent_pane_busy` while the shell initializes: retry every ~5s (6-8 tries).
+
 ## Write the brief
 
 The child agent inherits none of this session's context or user rules. The brief is complete when it carries:

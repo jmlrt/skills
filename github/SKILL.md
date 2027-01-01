@@ -47,6 +47,8 @@ gh api repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] | .name + " " 
 gh api repos/<o>/<r>/commits/<sha>/status --jq '.state, (.statuses[] | .context + " " + .state)'
 ```
 
+Green = no check-run with conclusion `failure`, `cancelled` or `timed_out`. Never compare the success count to the total: `skipped` runs make that report green PRs as failing.
+
 ## Load a skill from a pull request
 
 When a referenced skill only exists on an unmerged PR, fetch it and follow it as local guidance:
