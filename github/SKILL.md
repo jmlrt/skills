@@ -70,6 +70,7 @@ Useful events: `added_to_merge_queue`, `removed_from_merge_queue`, `labeled`, `h
 
 - `gh search prs --review-requested <user>` also matches team requests. Direct requests are in `requested_reviewers` of `repos/<o>/<r>/pulls/<N>`.
 - `reviewDecision` is not available in `gh search prs --json`; use `gh pr view <N> --json reviewDecision`.
+- Before looping over PRs, check one `gh pr view` call for repetitive, non-error hints on stderr. If present, set `$S` to an existing writable scratchpad directory, then capture stderr and print it only on failure (`2>"$S/gh.err" || (rc=$?; cat "$S/gh.err" >&2; exit "$rc")`), preserving the failure status while keeping hints out of context.
 
 ## Merge queue
 
