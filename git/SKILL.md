@@ -24,7 +24,7 @@ Code changes happen in a worktree created before any edit. Not required for doc-
 
 - Subject ≤72 chars, imperative; body explains WHY if non-obvious.
 - Amending prior work: `fixup!` / `squash!` commits (`autosquash = true`).
-- pre-commit must pass; run `pre-commit run` if hooks aren't installed. Formatter hooks (shfmt, black, end-of-file-fixer) fix files in place when they fail the commit: `git add` the reformatted files and retry.
+- pre-commit must pass; run `pre-commit run` if hooks aren't installed. Formatter hooks (shfmt, black, end-of-file-fixer) fix files in place when they fail the commit: `git add` the reformatted files and retry. For a failing `check-jsonschema` hook, inspect its entry and arguments to identify the schema source. If it uses `--builtin-schema vendor.*`, compare against the schema bundled at the pinned rev, which may lag upstream; if it uses `--schemafile`, inspect that file or URL instead.
 - Committing one hunk of a file that also holds someone else's edits: [references/commit-one-hunk.md](references/commit-one-hunk.md).
 
 ## Rebase

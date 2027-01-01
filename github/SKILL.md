@@ -47,6 +47,8 @@ gh api repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] | .name + " " 
 gh api repos/<o>/<r>/commits/<sha>/status --jq '.state, (.statuses[] | .context + " " + .state)'
 ```
 
+Green requires all check-runs to be completed with conclusion `success`, `neutral` or `skipped`, and any legacy commit statuses to be successful. Report unfinished checks/statuses as pending; if neither checks nor statuses exist, report no CI rather than green. Never compare the success count to the total: `skipped` runs make that report green PRs as failing.
+
 ## Load a skill from a pull request
 
 When a referenced skill only exists on an unmerged PR, fetch it and follow it as local guidance:
