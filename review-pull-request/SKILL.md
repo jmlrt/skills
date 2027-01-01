@@ -78,7 +78,7 @@ When a spec or issue is linked, check each acceptance criterion and run its veri
 
 Severity: **Critical** (must fix), **Suggestion** (consider), **NIT** (low priority).
 
-Present: a short summary of what the PR does and the overall assessment, findings grouped by severity (by file with line references where useful), open questions for the author, and a "not worth raising" list with reasons. Before presenting, a fresh subagent (told not to spawn subagents) re-checks each Critical and Suggestion against the code and CI evidence and flags what it can't confirm; check its downgrades yourself. Let the user adjust before drafting.
+Present: a short summary of what the PR does and the overall assessment, findings grouped by severity (by file with line references where useful), open questions for the author, and a "not worth raising" list with reasons. Before presenting, when delegation is available, a fresh subagent (told not to spawn subagents) re-checks each Critical and Suggestion against the code and CI evidence and flags what it can't confirm; check its downgrades yourself. If delegation is unavailable, perform a separate skeptic pass yourself and disclose that the re-check was not independent. Let the user adjust before drafting.
 
 Calibration:
 - Critical needs evidence observed this session (failing build, log line, command output), cited in the finding. Before claiming "every build fails" or "X breaks Y", look for a counter-example (a green build near HEAD, an already-merged fix). An inferred concern is a question, not a Critical.
