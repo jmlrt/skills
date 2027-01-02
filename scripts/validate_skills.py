@@ -53,7 +53,7 @@ def validate_links(path: Path) -> None:
 
 def main() -> None:
     """Run every repository validation."""
-    skill_files = sorted(ROOT.glob("*/SKILL.md"))
+    skill_files = sorted(ROOT.glob("skills/*/SKILL.md"))
     if not skill_files:
         raise ValueError("no skills found")
 

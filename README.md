@@ -15,6 +15,8 @@ Keep only the skills you use installed. Their descriptions are always loaded for
 
 ## Skills
 
+Skill folders live under `skills/` in this repository.
+
 | Skill | Purpose | Optional dependency |
 | --- | --- | --- |
 | `englog` | Read or update an [Englog](http://github.com/jmlrt/englog) daily time log. | `englog` |
